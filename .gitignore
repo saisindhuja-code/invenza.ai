@@ -1,0 +1,11 @@
+.env
+data/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.zip
+# hidden tool and editor folders
+.*/
+!.github/

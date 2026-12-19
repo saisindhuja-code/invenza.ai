@@ -1,0 +1,12 @@
+# Never upload secrets, local data or virtual environments.
+.env
+data/
+venv/
+.venv/
+newv/
+.*/
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.zip

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In · Invenza.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .login-bg {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background-color: #143326;
+      background-image: url('/static/images/kitchen-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .login-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 44, 33, 0.96) 0%,
+        rgba(18, 52, 39, 0.88) 32%,
+        rgba(18, 52, 39, 0.35) 62%,
+        rgba(15, 44, 33, 0.15) 100%
+      );
+      pointer-events: none;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 100vh;
+      padding: 40px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    /* Left Hero Section */
+    .hero-side {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: calc(100vh - 80px);
+      padding-bottom: 48px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    .brand-ai {
+      color: #34d399;
+    }
+
+    .brand-tagline {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .brand-tagline .dot {
+      color: #34d399;
+      margin: 0 6px;
+    }
+
+    .hero-content {
+      margin: auto 0;
+      padding-top: 32px;
+    }
+
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(42px, 5vw, 60px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #ffffff;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 28px;
+      max-width: 400px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: rgba(15, 44, 33, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .hero-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+    }
+
+    /* Right Sign In Card */
+    .card-side {
+      width: 100%;
+      max-width: 400px;
+      flex-shrink: 0;
+    }
+
+    .signin-card {
+      background: linear-gradient(145deg, rgba(249, 248, 243, 0.54) 0%, rgba(235, 238, 228, 0.38) 100%);
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      padding: 36px 32px 30px;
+      box-shadow: 0 24px 56px -12px rgba(10, 24, 16, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+
+    .signin-header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #18181b;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .signin-header p {
+      font-size: 13.5px;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .forgot-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: #ea8c15;
+      text-decoration: none;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      background-color: rgba(255, 255, 255, 0.54);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #1f2937;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .form-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+      background-color: #ffffff;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #f59e0b;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      font-size: 12.5px;
+      color: #4b5563;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffa01c 0%, #f58a07 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(245, 138, 7, 0.35);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .msg-line.err {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #dc2626;
+      min-height: 16px;
+      text-align: center;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 14px 0;
+      color: #6b7280;
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #e5e3dc;
+    }
+
+    .divider span {
+      padding: 0 10px;
+    }
+
+    .btn-google {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      background-color: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #374151;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-google:hover {
+      background-color: #f9fafb;
+      border-color: #d1d5db;
+    }
+
+    .card-footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #6b7280;
+    }
+
+    .card-footer a {
+      color: #ea8c15;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Demo accounts section (shown only when demo_accounts exist) */
+    .demo-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e3dc;
+    }
+
+    .demo-section h2 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .demo-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #e5e3dc;
+      background: rgba(255, 255, 255, 0.7);
+      font-family: inherit;
+      font-size: 12px;
+      color: #1f2937;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .demo-btn:hover {
+      background: #ffffff;
+      border-color: #f59e0b;
+    }
+
+    .demo-btn .r {
+      color: #6b7280;
+      font-size: 11.5px;
+    }
+
+    @media (max-width: 900px) {
+      .login-container {
+        flex-direction: column;
+        padding: 32px 24px;
+        justify-content: center;
+        gap: 32px;
+      }
+
+      .hero-side {
+        min-height: auto;
+        padding-bottom: 0;
+        text-align: center;
+        align-items: center;
+      }
+
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="login-bg">
+    <div class="login-container">
+      <!-- Left Hero -->
+      <section class="hero-side">
+        <a href="/" class="brand">
+          <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="invenzaGrad1" x1="12" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#a7f3d0"/>
+                <stop offset="50%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </linearGradient>
+              <linearGradient id="invenzaGrad2" x1="16" y1="20" x2="46" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6ee7b7"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <path d="M19 23C19 16.5 26 13 38 11C38 18 33 22 25 24C21.5 25 19 27 19 30V23Z" fill="url(#invenzaGrad1)"/>
+            <path d="M27 25L37 22V50C37 53 33 56 27 58V25Z" fill="url(#invenzaGrad1)"/>
+            <path d="M10 38C10 32 16 28 24 27.5C18 31 15 35 16 39C17.5 44 29 45.5 40 41C47 38 51 34 50 30C53.5 33 54 38 48 43C40 49.5 21 51 13 45C10.5 43 10 40.5 10 38Z" fill="url(#invenzaGrad2)"/>
+            <rect x="44" y="9" width="5" height="5" rx="1" fill="#34d399"/>
+            <rect x="52" y="13" width="4" height="4" rx="0.8" fill="#10b981"/>
+            <rect x="43" y="17" width="4.5" height="4.5" rx="0.8" fill="#6ee7b7"/>
+            <rect x="50" y="21" width="3.5" height="3.5" rx="0.6" fill="#34d399"/>
+          </svg>
+          <div class="brand-lockup">
+            <span class="brand-name">Invenza<span class="brand-ai">.ai</span></span>
+            <span class="brand-tagline">Inventory<span class="dot">•</span>Management<span class="dot">•</span>AI</span>
+          </div>
+        </a>
+
+        <div class="hero-content">
+          <p class="hero-eyebrow">Smarter Kitchen. Less Waste.<span id="restaurant" hidden></span></p>
+          <h1 class="hero-title">Remember. Plan.<br>Grow.</h1>
+          <p class="hero-subtitle">What to order, who to buy it from, and why.</p>
+          <div class="hero-pill">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            <span>Restaurant Inventory Management</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sign In Card -->
+      <section class="card-side">
+        <div class="signin-card">
+          <div class="signin-header">
+            <h1>Sign In</h1>
+            <p>Access your kitchen inventory</p>
+          </div>
+
+          <form id="login" autocomplete="on">
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="username">Work Email</label>
+              </div>
+              <input
+                class="form-input"
+                id="username"
+                name="username"
+                type="text"
+                placeholder="chef@invenza.ai"
+                autocomplete="username"
+                required
+                autofocus
+              >
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="password">Password</label>
+                <a href="#" class="forgot-link" onclick="return false;">Forgot password?</a>
+              </div>
+              <input
+                class="form-input"
+                id="password"
+                name="password"
+                type="password"
+                placeholder="••••••••••••"
+                autocomplete="current-password"
+                required
+              >
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="keep-signed-in" name="keep_signed_in">
+              <label for="keep-signed-in">Keep me signed in</label>
+            </div>
+
+            <button class="btn-primary" type="submit" id="submit">Sign In</button>
+            <div class="msg-line err" id="error" role="alert"></div>
+          </form>
+
+          <div class="divider"><span>or sign in with</span></div>
+
+          <button type="button" class="btn-google" id="google-sso">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            <span>Google single sign-on</span>
+          </button>
+
+          <p class="card-footer">
+            Don't have an account? <a href="#" onclick="return false;">Request Access</a>
+          </p>
+
+          <section class="demo-section" id="demo" hidden>
+            <h2>Demo accounts</h2>
+            <div class="demo-list" id="demo-list"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/static/login.js"></script>
+</body>
+</html>
